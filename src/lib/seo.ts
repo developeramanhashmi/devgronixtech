@@ -104,12 +104,12 @@ export const organizationSchema = {
   image: OG_IMAGE,
   slogan: "Create. Develop. Grow.",
   description:
-    "DEVGRONIX is a digital technology and software engineering company building high-performance websites, custom web applications, mobile apps, graphic design, and video editing for businesses across Hyderabad, India, Saudi Arabia, the UAE, and global markets.",
+    "DEVGRONIX is a digital technology and software engineering company based in Gachibowli, Hyderabad, building high-performance business websites, cloud software applications (Library, Ledger, Staff & CRM), custom merchandise, and local SEO services for India and the Gulf (UAE & Saudi Arabia).",
   telephone: "+91-7070519128",
   email: "admin@devgronix.in",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Gachibowli",
+    streetAddress: "Near Maulana Azad National Urdu University, Gachibowli",
     addressLocality: "Hyderabad",
     addressRegion: "Telangana",
     postalCode: "500032",
@@ -120,6 +120,24 @@ export const organizationSchema = {
     latitude: 17.4401,
     longitude: 78.3489,
   },
+  founder: {
+    "@type": "Person",
+    name: "Aman Alam",
+    jobTitle: "Founder & Lead Architect",
+    url: "https://www.linkedin.com/in/hashmiaman",
+    sameAs: ["https://www.linkedin.com/in/hashmiaman"],
+  },
+  knowsAbout: [
+    "Website Development",
+    "Custom Software Engineering",
+    "Smart Library Management Systems",
+    "Digital Khata and Business Ledger",
+    "Staff Attendance and Payroll Management",
+    "WhatsApp CRM and Lead Automation",
+    "Custom Printing and Corporate Merchandise",
+    "Local SEO and Google Business Profile Optimization",
+    "UI/UX Design",
+  ],
   priceRange: "₹₹",
   currenciesAccepted: "INR, SAR, AED, USD",
   paymentAccepted: "UPI, Bank Transfer, Credit Card, Debit Card",
@@ -136,7 +154,7 @@ export const organizationSchema = {
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Digital Agency & Web Development Services",
+    name: "Software Products & Digital Services",
     itemListElement: [
       {
         "@type": "Offer",
@@ -149,6 +167,54 @@ export const organizationSchema = {
         priceCurrency: "INR",
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/pricing/web-development`,
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "SoftwareApplication",
+          name: "Smart Library Management System",
+          description: "Seat booking, shift management, fee dues & automated WhatsApp reminders for reading rooms",
+        },
+        price: "149",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/products/library-management`,
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "SoftwareApplication",
+          name: "Digital Khata & Shop Ledger",
+          description: "Daily cash book, customer balance logs, udhar ledger & payment reminders",
+        },
+        price: "99",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/products/ledger-management`,
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "SoftwareApplication",
+          name: "Staff Attendance & Payroll Manager",
+          description: "Daily staff attendance, overtime calculation, leave management & salary slips",
+        },
+        price: "99",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/products/staff-management`,
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "SoftwareApplication",
+          name: "Sales & WhatsApp Lead CRM",
+          description: "Lead capture, follow-up scheduler, pipeline stages & automated chat messaging",
+        },
+        price: "199",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/products/crm-leads`,
       },
       {
         "@type": "Offer",
@@ -184,6 +250,7 @@ export const organizationSchema = {
     { "@type": "AdministrativeArea", name: "Worldwide" },
   ],
 };
+
 
 
 export const websiteSchema = {
