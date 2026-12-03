@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 import { publishedServices } from "@/lib/content/services";
 import { publishedProjects } from "@/lib/content/projects";
 import { publishedProducts } from "@/lib/content/products";
+import { publishedBlogPosts } from "@/lib/content/blog";
 
 const BASE_URL = SITE_URL;
 
@@ -40,6 +41,11 @@ export const Route = createFileRoute("/sitemap.xml")({
             routeId: "/works/$slug",
             to: "/works/$slug",
             slugs: publishedProjects.map((p) => p.slug),
+          },
+          {
+            routeId: "/blog/$slug",
+            to: "/blog/$slug",
+            slugs: publishedBlogPosts.map((p) => p.slug),
           },
         ];
 
