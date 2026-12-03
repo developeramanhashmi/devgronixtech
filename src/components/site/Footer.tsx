@@ -24,6 +24,7 @@ const navLinks = [
   { label: "Works", to: "/works" },
   { label: "About", to: "/about" },
   { label: "Pricing", to: "/pricing" },
+  { label: "Blog", to: "/blog" },
   { label: "Partner Program", to: "/partner" },
   { label: "Contact", to: "/contact" },
 ];
