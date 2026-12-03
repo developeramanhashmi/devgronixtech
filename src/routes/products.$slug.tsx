@@ -18,7 +18,8 @@ import {
   Zap,
 } from "lucide-react";
 
-import { breadcrumbSchema, jsonLdScript, notFoundHead, seoHead, SITE_URL } from "@/lib/seo";
+import { breadcrumbSchema, faqPageSchema, jsonLdScript, notFoundHead, seoHead, SITE_URL } from "@/lib/seo";
+
 import { getProductBySlug, publishedProducts, type Product } from "@/lib/content/products";
 import { PageHero } from "@/components/site/PageHero";
 import { Container, Section } from "@/components/site/Section";
@@ -26,6 +27,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { CtaSection } from "@/components/site/CtaSection";
 
 export const Route = createFileRoute("/products/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const product = getProductBySlug(params.slug);
     if (!product) {
@@ -38,6 +40,7 @@ export const Route = createFileRoute("/products/$slug")({
       return notFoundHead("Product Not Found");
     }
     const { product } = loaderData;
+    const url = `${SITE_URL.replace(/\/$/, "")}/products/${product.slug}`;
     return {
       ...seoHead({
         title: product.metaTitle,
@@ -54,22 +57,42 @@ export const Route = createFileRoute("/products/$slug")({
           {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
+            "@id": `${url}#software`,
             name: product.title,
+            description: product.overview,
+            url,
             applicationCategory: "BusinessApplication",
-            operatingSystem: "Web, Android, iOS, Windows, macOS",
-            offers: {
-              "@type": "Offer",
-              price: product.monthlyPrice.toString(),
-              priceCurrency: "INR",
-              description: product.tagline,
-            },
+            operatingSystem: "Web",
+            audience: { "@type": "Audience", audienceType: product.targetAudience },
+            featureList: product.highlights,
+            publisher: { "@id": "https://www.devgronix.com/#organization" },
+            offers: [
+              {
+                "@type": "Offer",
+                name: "Monthly plan",
+                price: product.monthlyPrice.toString(),
+                priceCurrency: "INR",
+                url,
+                availability: "https://schema.org/InStock",
+              },
+              {
+                "@type": "Offer",
+                name: "Yearly plan",
+                price: product.yearlyPrice.toString(),
+                priceCurrency: "INR",
+                url,
+                availability: "https://schema.org/InStock",
+              },
+            ],
           },
+          ...(product.faqs?.length ? [faqPageSchema(product.faqs)] : []),
         ]),
       ],
     };
   },
   component: ProductDetailPage,
 });
+
 
 function getProductIcon(name: Product["iconName"]) {
   switch (name) {
