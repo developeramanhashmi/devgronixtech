@@ -507,9 +507,8 @@ const seeds: ServicePricingSeed[] = [
     plans: [
       {
         name: "Starter Merch",
-        description: "Small teams, creators & sample test orders",
-        price: "₹999",
-        originalPrice: "₹1,499",
+        description: "Starts per piece — small teams, creators & sample orders",
+        price: "₹199",
         features: [
           "Custom T-Shirts or Caps batch",
           "High-definition logo print (DTF / Screen)",

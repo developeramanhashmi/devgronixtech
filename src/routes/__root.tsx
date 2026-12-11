@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300..700&display=swap",
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
@@ -127,8 +127,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="overflow-x-hidden">
       <head>
-        {/* Google Analytics (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKMN1MCEZB" />
+        {/* Google Analytics (gtag.js) — loaded after the page finishes loading so it doesn't slow first paint */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -136,6 +135,16 @@ function RootShell({ children }: { children: ReactNode }) {
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
               gtag('config', 'G-NKMN1MCEZB');
+              (function(){
+                function loadGa(){
+                  var s=document.createElement('script');
+                  s.async=true;
+                  s.src='https://www.googletagmanager.com/gtag/js?id=G-NKMN1MCEZB';
+                  document.head.appendChild(s);
+                }
+                if(document.readyState==='complete'){loadGa();}
+                else{window.addEventListener('load',loadGa,{once:true});}
+              })();
             `,
           }}
         />
