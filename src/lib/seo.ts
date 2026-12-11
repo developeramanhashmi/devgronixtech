@@ -14,7 +14,7 @@ export const SITE = "DEVGRONIX";
 export const SITE_URL = "https://www.devgronix.com";
 
 /** Branded default share image (1200x630). */
-export const OG_IMAGE = `${SITE_URL}/og-image.png`;
+export const OG_IMAGE = `${SITE_URL}/og-image.png?v=2`;
 
 export const LOGO_URL = `${SITE_URL}/favicon.png`;
 
