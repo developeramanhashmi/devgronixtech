@@ -121,7 +121,7 @@ function ServiceDetailPage() {
       description:
         typeof o === "object" && o.description
           ? o.description
-          : "Professional deliverable tailored to your scope and specifications.",
+          : `Included in our ${service.title} work — scoped to your goals, delivered with full source files and handover.`,
     }));
 
   const outcomesList =

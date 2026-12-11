@@ -123,9 +123,14 @@ export const organizationSchema = {
   founder: {
     "@type": "Person",
     name: "Aman Alam",
+    alternateName: ["Aman Hashmi", "Developer Aman Hashmi"],
     jobTitle: "Founder & Lead Architect",
-    url: "https://www.linkedin.com/in/hashmiaman",
-    sameAs: ["https://www.linkedin.com/in/hashmiaman"],
+    url: "https://www.devgronix.com/about",
+    image: "https://www.devgronix.com/aman-alam.jpg",
+    sameAs: [
+      "https://www.linkedin.com/in/hashmiaman",
+      "https://github.com/developeramanhashmi",
+    ],
   },
   knowsAbout: [
     "Website Development",
@@ -142,13 +147,15 @@ export const organizationSchema = {
   currenciesAccepted: "INR, SAR, AED, USD",
   paymentAccepted: "UPI, Bank Transfer, Credit Card, Debit Card",
   sameAs: [
+    "https://www.linkedin.com/company/devgronix",
+    "https://maps.google.com/maps?cid=17469300509196028399",
     "https://www.linkedin.com/in/hashmiaman",
     "https://search.google.com/local/writereview?placeid=ChIJ30euZCiTyzsR7wkuvUFsb_I",
   ],
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
-    reviewCount: "5",
+    reviewCount: "2",
     bestRating: "5",
     worstRating: "1",
   },

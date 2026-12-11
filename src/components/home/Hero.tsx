@@ -285,8 +285,8 @@ function HeroComposition() {
               <Gauge className="size-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10.5px] font-medium text-muted-foreground sm:text-[11px] truncate">PageSpeed Rating</p>
-              <p className="font-display text-sm font-bold text-foreground sm:text-base">98 / 100</p>
+              <p className="text-[10.5px] font-medium text-muted-foreground sm:text-[11px] truncate">Built For Speed</p>
+              <p className="font-display text-sm font-bold text-foreground sm:text-base">Mobile-First</p>
             </div>
           </div>
 

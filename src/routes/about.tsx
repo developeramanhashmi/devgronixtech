@@ -32,7 +32,7 @@ export const Route = createFileRoute("/about")({
     ...seoHead({
       title: "About DEVGRONIX | Team, Founder & Digital Engineering",
       description:
-        "Meet DEVGRONIX, founder Aman Hashmi, and our multi-disciplinary engineering, design, and branding specialists building digital products for India, UAE, and global clients.",
+        "Meet DEVGRONIX, founder Aman Alam, and our multi-disciplinary engineering, design, and branding specialists building digital products for India, UAE, and global clients.",
       path: "/about",
     }),
     scripts: [
@@ -41,6 +41,21 @@ export const Route = createFileRoute("/about")({
           { name: "Home", path: "/" },
           { name: "About", path: "/about" },
         ]),
+        {
+          "@type": "Person",
+          "@id": "https://www.devgronix.com/about#founder",
+          name: "Aman Alam",
+          alternateName: ["Aman Hashmi", "Developer Aman Hashmi"],
+          jobTitle: "Founder & Lead Full-Stack Architect",
+          url: "https://www.devgronix.com/about",
+          image: "https://www.devgronix.com/aman-alam.jpg",
+          worksFor: { "@type": "Organization", name: "DEVGRONIX", url: "https://www.devgronix.com" },
+          address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
+          sameAs: [
+            "https://www.linkedin.com/in/hashmiaman",
+            "https://github.com/developeramanhashmi",
+          ],
+        },
       ]),
     ],
   }),
@@ -50,13 +65,13 @@ export const Route = createFileRoute("/about")({
 // Domain specialists team roster
 const teamSpecialists = [
   {
-    name: "Aman Hashmi",
+    name: "Aman Alam",
     role: "Founder & Lead Full-Stack Architect",
     discipline: "Engineering & Cloud Infrastructure",
     superpower: "24–48h Architecture & Edge Deployments",
     tools: ["React / TanStack", "TypeScript", "Node.js", "Cloud APIs"],
     avatar: "/aman-alam.jpg",
-    monogram: "AH",
+    monogram: "AA",
     linkedin: "https://www.linkedin.com/in/hashmiaman",
     color: "from-brand via-sky-500 to-indigo-600",
   },
@@ -117,7 +132,7 @@ function AboutPage() {
           <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border-2 border-brand/40 bg-gradient-to-tr from-brand to-sky-500 shadow-md">
             <img
               src="/aman-alam.jpg"
-              alt="Aman Hashmi - Founder & Lead Engineer at DEVGRONIX"
+              alt="Aman Alam - Founder & Lead Engineer at DEVGRONIX"
               className="size-full object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
@@ -129,7 +144,7 @@ function AboutPage() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-lg font-bold text-foreground">Aman Hashmi</h3>
+              <h3 className="text-lg font-bold text-foreground">Aman Alam</h3>
               <a
                 href={founderLinkedinUrl}
                 target="_blank"
@@ -202,7 +217,7 @@ function AboutPage() {
           {/* Quick Stat Badges */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="rounded-full border border-border/70 bg-card/60 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur-md">
-              🚀 <span className="text-brand font-bold">50+</span> Projects Shipped
+              🚀 <span className="text-brand font-bold">25+</span> Projects Shipped
             </div>
             <div className="rounded-full border border-border/70 bg-card/60 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur-md">
               ⚡ <span className="text-emerald-400 font-bold">24–48h</span> Sprint Delivery
