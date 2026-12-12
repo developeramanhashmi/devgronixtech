@@ -9,7 +9,7 @@ import type { Project, Service, ServiceSeo } from "./types";
  */
 export const serviceSeo: Record<string, ServiceSeo> = {
   "web-development": {
-    metaTitle: "Website Designing & Web Development Company | DEVGRONIX",
+    metaTitle: "Website Designing & Web Development Company in Hyderabad | DEVGRONIX",
     metaDescription:
       "Professional website designing and web development starting at ₹999. Fast, mobile-responsive business websites, eCommerce stores, and custom landing pages by DEVGRONIX.",
     h1: "Website Designing & Web Development Services",

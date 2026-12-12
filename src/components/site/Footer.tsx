@@ -177,8 +177,8 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link to="/services" className="text-muted-foreground hover:text-brand transition-colors">
-                  Web Development (from ₹999)
+                <Link to="/website-designer-hyderabad" className="text-muted-foreground hover:text-brand transition-colors">
+                  Website Designer in Hyderabad (from ₹999)
                 </Link>
               </li>
               <li>
@@ -187,23 +187,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-muted-foreground hover:text-brand transition-colors">
+                <Link to="/services/custom-software-development" className="text-muted-foreground hover:text-brand transition-colors">
                   Custom Software &amp; SaaS
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-muted-foreground hover:text-brand transition-colors">
+                <Link to="/services/graphic-design" className="text-muted-foreground hover:text-brand transition-colors">
                   Graphic Design &amp; Branding (from ₹99)
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-muted-foreground hover:text-brand transition-colors">
+                <Link to="/services/video-editing-and-motion-graphics" className="text-muted-foreground hover:text-brand transition-colors">
                   Video Editing &amp; Reels (from ₹399)
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-muted-foreground hover:text-brand transition-colors">
-                  SEO &amp; Growth Optimization
+                <Link to="/local-seo-gbp-management" className="text-muted-foreground hover:text-brand transition-colors">
+                  Local SEO &amp; Google Business Profile
                 </Link>
               </li>
               <li>

@@ -14,9 +14,9 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     ...seoHead({
-      title: "DEVGRONIX | Technology, Design & Digital Growth",
+      title: "DEVGRONIX | Website Design, SEO & Google Business Profile Services in Hyderabad",
       description:
-        "DEVGRONIX is a software and technology company in India building websites, web and mobile apps, custom software, AI automation, cloud solutions, design and digital growth services.",
+        "Affordable website design, local SEO and Google Business Profile management from Hyderabad for businesses in India, UAE and Saudi Arabia. Websites from ₹999, complete website + admin panel + GBP + SEO for ₹7,500.",
       path: "/",
     }),
   }),
