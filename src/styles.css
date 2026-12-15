@@ -435,3 +435,20 @@ footer {
   overflow-x: clip;
   }
   
+
+
+/* ---------- Performance (phones) ----------
+   Below-the-fold homepage/inner sections skip rendering until scrolled near,
+   and frosted-glass blur inside page content is turned off on small screens
+   (cards already have solid backgrounds), which removes most scroll jank. */
+#main > section ~ section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (max-width: 767px) {
+  #main [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

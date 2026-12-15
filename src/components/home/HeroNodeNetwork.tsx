@@ -18,8 +18,12 @@ export function HeroNodeNetwork() {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let startTimer: ReturnType<typeof setTimeout> | undefined;
+    let started = false;
     let isVisible = true;
+    let lastFrame = 0;
+    let lastWidth = 0;
     let width = 0;
     let height = 0;
     let nodes: NodePoint[] = [];
@@ -27,6 +31,9 @@ export function HeroNodeNetwork() {
     const isMobile = window.innerWidth < 768;
     const nodeCount = isMobile ? 16 : 40;
     const maxDistance = isMobile ? 85 : 130;
+    // ~30fps on phones, full rate on desktop
+    const frameInterval = isMobile ? 33 : 0;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -41,7 +48,7 @@ export function HeroNodeNetwork() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
 
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initNodes();
     };
 
@@ -59,8 +66,13 @@ export function HeroNodeNetwork() {
       }
     };
 
-    const render = () => {
+    const render = (now = 0) => {
       if (!isVisible) return;
+      if (frameInterval && now - lastFrame < frameInterval) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrame = now;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -115,6 +127,7 @@ export function HeroNodeNetwork() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
+        if (!started) return;
         if (isVisible) {
           cancelAnimationFrame(animationFrameId);
           animationFrameId = requestAnimationFrame(render);
@@ -125,14 +138,39 @@ export function HeroNodeNetwork() {
       { threshold: 0.05 }
     );
 
-    observer.observe(canvas);
-    resize();
-    render();
+    // Mobile address-bar show/hide fires resize on scroll; only rebuild when the width really changes
+    const onResize = () => {
+      if (Math.abs(window.innerWidth - lastWidth) < 2) return;
+      lastWidth = window.innerWidth;
+      resize();
+    };
 
-    window.addEventListener("resize", resize);
+    const start = () => {
+      started = true;
+      lastWidth = window.innerWidth;
+      resize();
+      if (reduceMotion) {
+        isVisible = true;
+        render();
+        cancelAnimationFrame(animationFrameId);
+        return;
+      }
+      animationFrameId = requestAnimationFrame(render);
+      window.addEventListener("resize", onResize);
+    };
+
+    observer.observe(canvas);
+    // Start after the first screen has painted so the animation never delays loading
+    startTimer = setTimeout(() => {
+      const ric = (window as any).requestIdleCallback as undefined | ((cb: () => void, o?: { timeout: number }) => number);
+      if (ric) ric(start, { timeout: 1500 });
+      else start();
+    }, isMobile ? 1200 : 400);
+
     return () => {
+      if (startTimer) clearTimeout(startTimer);
       observer.disconnect();
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

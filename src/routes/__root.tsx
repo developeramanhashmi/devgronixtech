@@ -100,10 +100,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300..700&display=swap",
-      },
+      // Fonts load without blocking first paint (stylesheet is attached by the inline script in RootShell)
+      { rel: "preload", as: "style", href: FONT_CSS },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
@@ -122,6 +120,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
+
+const FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300..700&display=swap";
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
@@ -142,13 +143,27 @@ function RootShell({ children }: { children: ReactNode }) {
                   s.src='https://www.googletagmanager.com/gtag/js?id=G-NKMN1MCEZB';
                   document.head.appendChild(s);
                 }
-                if(document.readyState==='complete'){loadGa();}
-                else{window.addEventListener('load',loadGa,{once:true});}
+                // Load analytics on first interaction or ~4s after page load, so it never slows the first screen
+                var done=false;
+                function go(){if(done)return;done=true;loadGa();}
+                ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){window.addEventListener(e,go,{once:true,passive:true});});
+                function later(){setTimeout(go,4000);}
+                if(document.readyState==='complete'){later();}
+                else{window.addEventListener('load',later,{once:true});}
+              })();
+              (function(){
+                var l=document.createElement('link');
+                l.rel='stylesheet';
+                l.href='${FONT_CSS}';
+                document.head.appendChild(l);
               })();
             `,
           }}
         />
         <HeadContent />
+        <noscript>
+          <link rel="stylesheet" href={FONT_CSS} />
+        </noscript>
       </head>
       <body className="overflow-x-hidden w-full max-w-full">
         {children}

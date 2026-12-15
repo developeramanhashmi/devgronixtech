@@ -122,8 +122,12 @@ export function CtaSection({
                     {/* Founder Avatar with Graceful Fallback */}
                     <div className="relative size-10 shrink-0 overflow-hidden rounded-full border-2 border-brand/40 bg-gradient-to-tr from-brand to-sky-500 shadow-sm">
                       <img
-                        src="/aman-alam.jpg"
-                        alt="Aman Hashmi - Founder of DEVGRONIX"
+                        src="/aman-alam-sm.webp"
+                        alt="Aman Alam - Founder of DEVGRONIX"
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
                         className="size-full object-cover"
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
