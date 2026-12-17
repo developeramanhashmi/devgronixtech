@@ -140,7 +140,7 @@ export function CtaSection({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h3 className="text-sm font-bold text-foreground truncate">Aman Hashmi</h3>
+                        <h3 className="text-sm font-bold text-foreground truncate">Aman Alam</h3>
                         <a
                           href={founderLinkedinUrl}
                           target="_blank"
