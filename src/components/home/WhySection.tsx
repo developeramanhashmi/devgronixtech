@@ -24,7 +24,7 @@ const advantages = [
     num: "02",
     title: "Modern, High-Speed Tech Stack",
     description:
-      "Built with React, TypeScript, and edge infrastructure for sub-second load speeds and 99+ Google Lighthouse scores.",
+      "Built with React and TypeScript, mobile-first and optimised for fast loading on real phones and slow networks.",
     tag: "Edge Performance",
   },
   {
@@ -105,7 +105,7 @@ export function WhySection() {
 
               <div className="mt-6 flex items-center gap-1.5 text-xs font-medium text-foreground/80 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <span className="size-1.5 rounded-full bg-brand" />
-                Guaranteed in every contract
+                Part of every project
               </div>
             </Reveal>
           );
